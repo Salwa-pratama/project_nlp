@@ -1,0 +1,6 @@
+.venv
+
+dataset
+model
+
+model_indobert_judol.pkl

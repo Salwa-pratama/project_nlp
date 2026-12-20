@@ -1,0 +1,9 @@
+# Library utama untuk train.ipynb & train_bert.ipynb
+# CATATAN: Di laptop tanpa GPU, JANGAN jalankan `pip install torch --upgrade`
+#          atau `pip install -r requirements.txt --upgrade` karena akan menarik
+#          torch versi CUDA + paket nvidia (3GB+). Torch CPU sudah terpasang.
+torch>=2.2
+transformers>=4.40
+numpy>=1.26
+pandas>=2.2
+scikit-learn>=1.4
