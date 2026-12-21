@@ -1,0 +1,7 @@
+# Dependensi tambahan untuk regenerasi laporan PDF (opsional, tidak dipakai runtime web)
+reportlab>=4.0
+matplotlib>=3.8
+pillow>=10.0
+fonttools>=4.50
+pypdf>=4.0
+# Runtime aplikasi tetap memakai requirements.txt di root (flask, torch, transformers, scikit-learn, pandas, joblib)

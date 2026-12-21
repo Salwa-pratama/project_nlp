@@ -1,0 +1,308 @@
+{
+  "meta": {
+    "title": "Deteksi Promosi Judi Online (Judol) dengan Fine-Tuning IndoBERT",
+    "subtitle": "Pipeline NLP lengkap klasifikasi biner komentar YouTube berbahasa Indonesia",
+    "task": "Binary Text Classification",
+    "positive_label": "Judol (1)",
+    "negative_label": "Normal (0)",
+    "dataset_path": "dataset/dataset.csv",
+    "source_notebook": "train/train_bert.ipynb",
+    "model_dir": "model/model_indobert_judol",
+    "baseline_model": "model/model_deteksi_judol.pkl",
+    "base_model": "indobenchmark/indobert-base-p1"
+  },
+  "config": {
+    "SEED": 42,
+    "MODEL_NAME": "indobenchmark/indobert-base-p1",
+    "MAX_LEN": 128,
+    "BATCH_SIZE": 16,
+    "EPOCHS": 3,
+    "LR": 0.00002,
+    "WEIGHT_DECAY": 0.01,
+    "WARMUP_RATIO": 0.1,
+    "OUTPUT_DIR": "model_indobert_judol"
+  },
+  "raw_dataset": {
+    "rows": 45592,
+    "columns": ["text", "label", "text_preprocessed"],
+    "label_counts": {"0": 33899, "1": 11693},
+    "missing": {"text": 0, "label": 0, "text_preprocessed": 1213},
+    "duplicate_texts": 11000
+  },
+  "cleaning": {
+    "rows_after_dropna": 45571,
+    "conflicting_texts": 1,
+    "rows_after_dedup": 34204,
+    "label_counts_after_dedup": {"0": 30987, "1": 3217},
+    "proportions_after_dedup": {"0": 0.9059, "1": 0.0941},
+    "removed_rows": 11367,
+    "duplicate_ratio": 0.2494
+  },
+  "split": {
+    "strategy": "Stratified 80% / 10% / 10%",
+    "random_state": 42,
+    "train": {"total": 27363, "normal": 24789, "judol": 2574},
+    "val": {"total": 3420, "normal": 3099, "judol": 321},
+    "test": {"total": 3421, "normal": 3099, "judol": 322},
+    "leakage_checked": true,
+    "leakage_found": 0
+  },
+  "class_weights": {
+    "method": "sklearn.utils.class_weight.compute_class_weight(balanced)",
+    "0": 0.5519,
+    "1": 5.3153
+  },
+  "tokenization": {
+    "tokenizer_class": "BertTokenizer (WordPiece)",
+    "max_length": 128,
+    "padding": "max_length",
+    "truncation": true,
+    "train_batches": 1711,
+    "val_batches": 107,
+    "test_batches": 107
+  },
+  "model": {
+    "architecture": "BertForSequenceClassification",
+    "num_labels": 2,
+    "id2label": {"0": "Normal", "1": "Judol"},
+    "hidden_size": 768,
+    "num_hidden_layers": 12,
+    "num_attention_heads": 12,
+    "vocab_size": 50000,
+    "max_position_embeddings": 512,
+    "total_parameters": 124442882,
+    "trainable_parameters_note": "Seluruh parameter di-fine-tune (full fine-tuning)."
+  },
+  "optimization": {
+    "optimizer": "AdamW",
+    "learning_rate": 0.00002,
+    "weight_decay": 0.01,
+    "scheduler": "linear schedule with warmup (10%)",
+    "warmup_steps": 513,
+    "total_steps": 5133,
+    "loss": "CrossEntropyLoss dengan class weight",
+    "grad_clip": 1.0,
+    "checkpoint_selection": "val f1_macro tertinggi"
+  },
+  "history": [
+    {
+      "epoch": 1,
+      "train_loss": 0.192053,
+      "val_loss": 0.195214,
+      "val_accuracy": 0.990058,
+      "val_precision_1": 0.967427,
+      "val_recall_1": 0.925234,
+      "val_f1_1": 0.94586,
+      "val_f1_macro": 0.970193,
+      "best_checkpoint": false
+    },
+    {
+      "epoch": 2,
+      "train_loss": 0.063658,
+      "val_loss": 0.11266,
+      "val_accuracy": 0.994737,
+      "val_precision_1": 0.987138,
+      "val_recall_1": 0.956386,
+      "val_f1_1": 0.971519,
+      "val_f1_macro": 0.98431,
+      "best_checkpoint": false
+    },
+    {
+      "epoch": 3,
+      "train_loss": 0.017755,
+      "val_loss": 0.103447,
+      "val_accuracy": 0.995614,
+      "val_precision_1": 0.984177,
+      "val_recall_1": 0.968847,
+      "val_f1_1": 0.976452,
+      "val_f1_macro": 0.987017,
+      "best_checkpoint": true
+    }
+  ],
+  "training_summary": {
+    "best_val_f1_macro": 0.987017,
+    "best_epoch": 3,
+    "history": [
+      {
+        "epoch": 1,
+        "train_loss": 0.192053,
+        "val_loss": 0.195214,
+        "val_accuracy": 0.990058,
+        "val_precision_1": 0.967427,
+        "val_recall_1": 0.925234,
+        "val_f1_1": 0.94586,
+        "val_f1_macro": 0.970193,
+        "best_checkpoint": false
+      },
+      {
+        "epoch": 2,
+        "train_loss": 0.063658,
+        "val_loss": 0.11266,
+        "val_accuracy": 0.994737,
+        "val_precision_1": 0.987138,
+        "val_recall_1": 0.956386,
+        "val_f1_1": 0.971519,
+        "val_f1_macro": 0.98431,
+        "best_checkpoint": false
+      },
+      {
+        "epoch": 3,
+        "train_loss": 0.017755,
+        "val_loss": 0.103447,
+        "val_accuracy": 0.995614,
+        "val_precision_1": 0.984177,
+        "val_recall_1": 0.968847,
+        "val_f1_1": 0.976452,
+        "val_f1_macro": 0.987017,
+        "best_checkpoint": true
+      }
+    ]
+  },
+  "test_metrics": {
+    "loss": 0.1066,
+    "accuracy": 0.9956,
+    "precision_1": 0.9842,
+    "recall_1": 0.9689,
+    "f1_1": 0.9765,
+    "f1_macro": 0.9871
+  },
+  "confusion_matrix": {
+    "labels": ["Normal (0)", "Judol (1)"],
+    "matrix": [[3094, 5], [10, 312]],
+    "tn": 3094,
+    "fp": 5,
+    "fn": 10,
+    "tp": 312
+  },
+  "classification_report": [
+    {"label": "Normal (0)", "precision": 0.9968, "recall": 0.9984, "f1_score": 0.9976, "support": 3099},
+    {"label": "Judol (1)", "precision": 0.9842, "recall": 0.9689, "f1_score": 0.9765, "support": 322},
+    {"label": "accuracy", "precision": null, "recall": null, "f1_score": 0.9956, "support": 3421},
+    {"label": "macro avg", "precision": 0.9905, "recall": 0.9837, "f1_score": 0.9871, "support": 3421},
+    {"label": "weighted avg", "precision": 0.9956, "recall": 0.9956, "f1_score": 0.9956, "support": 3421}
+  ],
+  "threshold_tuning": {
+    "metric": "f1 kelas 1 (Judol) pada data validasi",
+    "best_threshold": 0.7,
+    "best_f1": 0.979528,
+    "rows": [
+      {"threshold": 0.2, "precision_1": 0.981073, "recall_1": 0.968847, "f1_1": 0.974922},
+      {"threshold": 0.25, "precision_1": 0.981073, "recall_1": 0.968847, "f1_1": 0.974922},
+      {"threshold": 0.3, "precision_1": 0.981073, "recall_1": 0.968847, "f1_1": 0.974922},
+      {"threshold": 0.35, "precision_1": 0.981073, "recall_1": 0.968847, "f1_1": 0.974922},
+      {"threshold": 0.4, "precision_1": 0.981073, "recall_1": 0.968847, "f1_1": 0.974922},
+      {"threshold": 0.45, "precision_1": 0.981073, "recall_1": 0.968847, "f1_1": 0.974922},
+      {"threshold": 0.5, "precision_1": 0.984177, "recall_1": 0.968847, "f1_1": 0.976452},
+      {"threshold": 0.55, "precision_1": 0.987302, "recall_1": 0.968847, "f1_1": 0.977987},
+      {"threshold": 0.6, "precision_1": 0.987302, "recall_1": 0.968847, "f1_1": 0.977987},
+      {"threshold": 0.65, "precision_1": 0.987302, "recall_1": 0.968847, "f1_1": 0.977987},
+      {"threshold": 0.7, "precision_1": 0.990446, "recall_1": 0.968847, "f1_1": 0.979528},
+      {"threshold": 0.75, "precision_1": 0.990446, "recall_1": 0.968847, "f1_1": 0.979528},
+      {"threshold": 0.8, "precision_1": 0.990446, "recall_1": 0.968847, "f1_1": 0.979528}
+    ]
+  },
+  "notebook_examples": [
+    {"text": "rrq the real badut njirr mainnya suram bgt", "prob_judol": 0.0, "prediction": 0},
+    {"text": "Baru aja daftar di BARDI4D spin 10k dapet 5 scater gacor parah", "prob_judol": 1.0, "prediction": 1},
+    {"text": "Info link gacor hari ini bang, modal receh langsung wd", "prob_judol": 1.0, "prediction": 1},
+    {"text": "Bang besok live jam berapa lagi?", "prob_judol": 0.0, "prediction": 0},
+    {"text": "ihuy profit nih aku ,  langsung cuan", "prob_judol": 0.0, "prediction": 0},
+    {"text": "⭐ A L E X I S 1 7 ⭐ solusi paling pas buat yang galau!", "prob_judol": 1.0, "prediction": 1}
+  ],
+  "prediction_examples": [
+    "rrq the real badut njirr mainnya suram bgt",
+    "Baru aja daftar di BARDI4D spin 10k dapet 5 scater gacor parah",
+    "Info link gacor hari ini bang, modal receh langsung wd",
+    "Bang besok live jam berapa lagi?",
+    "ihuy profit nih aku ,  langsung cuan",
+    "⭐ A L E X I S 1 7 ⭐ solusi paling pas buat yang galau!",
+    "mau maxwin hari ini? deposit 20rb aja di situs slot gacor terpercaya",
+    "keren bang penjelasannya, makasih ya"
+  ],
+  "pipeline_steps": [
+    {
+      "id": 1,
+      "title": "Load Dataset & EDA",
+      "notebook_section": "1. Load Dataset & EDA Singkat",
+      "summary": "Memuat 45.592 baris dari dataset/dataset.csv dan memeriksa distribusi label, missing value, serta duplikat.",
+      "detail": "Dataset asli memiliki 33.899 komentar Normal dan 11.693 komentar Judol, dengan 1.213 NaN pada kolom text_preprocessed dan 11.000 teks duplikat."
+    },
+    {
+      "id": 2,
+      "title": "Normalisasi Teks Ringan",
+      "notebook_section": "2. Normalisasi Teks Ringan (BERT-friendly)",
+      "summary": "NFKD unicode → buang combining mark → lowercase → hapus URL → hapus zero-width → rapikan spasi.",
+      "detail": "Tidak memakai stemming / stopword removal / TF-IDF. Kolom yang dipakai adalah text mentah agar sinyal obfuscation (font unicode) tetap terjaga."
+    },
+    {
+      "id": 3,
+      "title": "Deduplikasi & Label Konflik",
+      "notebook_section": "3. Deduplikasi & Bersihkan Label Konflik",
+      "summary": "Membuang teks dengan label bertentangan lalu deduplikasi berdasarkan text_norm.",
+      "detail": "1 teks memiliki label konflik. Setelah dedup tersisa 34.204 baris unik (30.987 Normal, 3.217 Judol) — mencegah data leakage antar split."
+    },
+    {
+      "id": 4,
+      "title": "Split Stratified",
+      "notebook_section": "4. Split Train / Val / Test (Stratified)",
+      "summary": "80% Train, 10% Validasi, 10% Test dengan random_state=42 dan stratify label.",
+      "detail": "Train 27.363 | Val 3.420 | Test 3.421. Dicek dengan assert: tidak ada teks identik yang muncul lintas split."
+    },
+    {
+      "id": 5,
+      "title": "Class Weight",
+      "notebook_section": "5. Class Weight (Menangani Imbalance)",
+      "summary": "Bobot kelas dihitung dengan compute_class_weight(balanced).",
+      "detail": "Kelas 0 (Normal) 0.5519 dan kelas 1 (Judol) 5.3153 — minoritas judol mendapat bobot loss ±9.6x lebih besar."
+    },
+    {
+      "id": 6,
+      "title": "Tokenisasi & Dataset PyTorch",
+      "notebook_section": "6. Tokenisasi & Dataset PyTorch",
+      "summary": "Tokenizer IndoBERT (WordPiece), max_length 128, padding max_length, truncation.",
+      "detail": "Train 1.711 batch | Val 107 batch | Test 107 batch. Median komentar pendek sehingga 128 token sudah mencukupi."
+    },
+    {
+      "id": 7,
+      "title": "Load Model & Optimizer",
+      "notebook_section": "7. Load Model & Setup Optimizer",
+      "summary": "indobenchmark/indobert-base-p1 + classification head 2 label, AdamW dan linear warmup scheduler.",
+      "detail": "Total 124.442.882 parameter. Loss CrossEntropy dengan class weight, 3 epoch, lr 2e-5, weight decay 0.01, warmup 10%, grad clip 1.0."
+    },
+    {
+      "id": 8,
+      "title": "Training & Seleksi Checkpoint",
+      "notebook_section": "8. Training & Evaluasi Validasi",
+      "summary": "Fine-tuning 3 epoch di GPU; checkpoint terbaik dipilih dari val f1_macro tertinggi.",
+      "detail": "Epoch 1 val f1_macro 0.9702 → Epoch 2 0.9843 → Epoch 3 0.9870 (checkpoint terbaik). Train loss turun 0.1921 → 0.0637 → 0.0178."
+    },
+    {
+      "id": 9,
+      "title": "Evaluasi Data Test",
+      "notebook_section": "9. Evaluasi Final pada Data Test",
+      "summary": "Evaluasi final pada 3.421 data test yang belum pernah dilihat model.",
+      "detail": "Accuracy 0.9956 | Precision Judol 0.9842 | Recall Judol 0.9689 | F1 Judol 0.9765 | F1 Macro 0.9871."
+    },
+    {
+      "id": 10,
+      "title": "Threshold Tuning (Opsional)",
+      "notebook_section": "(Opsional) Threshold Tuning di Data Validasi",
+      "summary": "Mencari threshold probabilitas terbaik pada data validasi (bukan test) untuk F1 kelas Judol.",
+      "detail": "Threshold 0.70 memberi F1 kelas Judol tertinggi di validasi (0.9795) dengan precision 0.9904. Default aplikasi tetap 0.50 dan bisa diatur lewat slider."
+    },
+    {
+      "id": 11,
+      "title": "Simpan Model & Tokenizer",
+      "notebook_section": "10. Simpan Model & Tokenizer",
+      "summary": "Model dan tokenizer disimpan ke folder model/model_indobert_judol.",
+      "detail": "Berisi config.json, model.safetensors (±497 MB), tokenizer.json, dan tokenizer_config.json. Aplikasi hanya memuat model ini untuk inference — tanpa training ulang."
+    },
+    {
+      "id": 12,
+      "title": "Inference Komentar Baru",
+      "notebook_section": "11. Tes Inference Komentar Baru",
+      "summary": "Memuat model tersimpan, normalisasi teks baru, lalu prediksi probabilitas Judol.",
+      "detail": "Halaman Prediksi pada aplikasi ini menjalankan langkah inference yang sama secara live melalui backend Flask."
+    }
+  ]
+}

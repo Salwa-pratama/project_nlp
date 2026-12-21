@@ -4,3 +4,15 @@ dataset
 model
 
 model_indobert_judol.pkl
+
+# Frontend Next.js + Flask
+frontend/node_modules
+frontend/.next
+frontend/out
+frontend/next-env.d.ts
+**/__pycache__
+*.pyc
+.env
+.env.local
+frontend/AGENTS.md
+*.tsbuildinfo

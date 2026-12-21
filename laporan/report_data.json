@@ -1,0 +1,1372 @@
+{
+  "artifacts": {
+    "meta": {
+      "title": "Deteksi Promosi Judi Online (Judol) dengan Fine-Tuning IndoBERT",
+      "subtitle": "Pipeline NLP lengkap klasifikasi biner komentar YouTube berbahasa Indonesia",
+      "task": "Binary Text Classification",
+      "positive_label": "Judol (1)",
+      "negative_label": "Normal (0)",
+      "dataset_path": "dataset/dataset.csv",
+      "source_notebook": "train/train_bert.ipynb",
+      "model_dir": "model/model_indobert_judol",
+      "baseline_model": "model/model_deteksi_judol.pkl",
+      "base_model": "indobenchmark/indobert-base-p1"
+    },
+    "config": {
+      "SEED": 42,
+      "MODEL_NAME": "indobenchmark/indobert-base-p1",
+      "MAX_LEN": 128,
+      "BATCH_SIZE": 16,
+      "EPOCHS": 3,
+      "LR": 2e-05,
+      "WEIGHT_DECAY": 0.01,
+      "WARMUP_RATIO": 0.1,
+      "OUTPUT_DIR": "model_indobert_judol"
+    },
+    "raw_dataset": {
+      "rows": 45592,
+      "columns": [
+        "text",
+        "label",
+        "text_preprocessed"
+      ],
+      "label_counts": {
+        "0": 33899,
+        "1": 11693
+      },
+      "missing": {
+        "text": 0,
+        "label": 0,
+        "text_preprocessed": 1213
+      },
+      "duplicate_texts": 11000
+    },
+    "cleaning": {
+      "rows_after_dropna": 45571,
+      "conflicting_texts": 1,
+      "rows_after_dedup": 34204,
+      "label_counts_after_dedup": {
+        "0": 30987,
+        "1": 3217
+      },
+      "proportions_after_dedup": {
+        "0": 0.9059,
+        "1": 0.0941
+      },
+      "removed_rows": 11367,
+      "duplicate_ratio": 0.2494
+    },
+    "split": {
+      "strategy": "Stratified 80% / 10% / 10%",
+      "random_state": 42,
+      "train": {
+        "total": 27363,
+        "normal": 24789,
+        "judol": 2574
+      },
+      "val": {
+        "total": 3420,
+        "normal": 3099,
+        "judol": 321
+      },
+      "test": {
+        "total": 3421,
+        "normal": 3099,
+        "judol": 322
+      },
+      "leakage_checked": true,
+      "leakage_found": 0
+    },
+    "class_weights": {
+      "method": "sklearn.utils.class_weight.compute_class_weight(balanced)",
+      "0": 0.5519,
+      "1": 5.3153
+    },
+    "tokenization": {
+      "tokenizer_class": "BertTokenizer (WordPiece)",
+      "max_length": 128,
+      "padding": "max_length",
+      "truncation": true,
+      "train_batches": 1711,
+      "val_batches": 107,
+      "test_batches": 107
+    },
+    "model": {
+      "architecture": "BertForSequenceClassification",
+      "num_labels": 2,
+      "id2label": {
+        "0": "Normal",
+        "1": "Judol"
+      },
+      "hidden_size": 768,
+      "num_hidden_layers": 12,
+      "num_attention_heads": 12,
+      "vocab_size": 50000,
+      "max_position_embeddings": 512,
+      "total_parameters": 124442882,
+      "trainable_parameters_note": "Seluruh parameter di-fine-tune (full fine-tuning)."
+    },
+    "optimization": {
+      "optimizer": "AdamW",
+      "learning_rate": 2e-05,
+      "weight_decay": 0.01,
+      "scheduler": "linear schedule with warmup (10%)",
+      "warmup_steps": 513,
+      "total_steps": 5133,
+      "loss": "CrossEntropyLoss dengan class weight",
+      "grad_clip": 1.0,
+      "checkpoint_selection": "val f1_macro tertinggi"
+    },
+    "history": [
+      {
+        "epoch": 1,
+        "train_loss": 0.192053,
+        "val_loss": 0.195214,
+        "val_accuracy": 0.990058,
+        "val_precision_1": 0.967427,
+        "val_recall_1": 0.925234,
+        "val_f1_1": 0.94586,
+        "val_f1_macro": 0.970193,
+        "best_checkpoint": false
+      },
+      {
+        "epoch": 2,
+        "train_loss": 0.063658,
+        "val_loss": 0.11266,
+        "val_accuracy": 0.994737,
+        "val_precision_1": 0.987138,
+        "val_recall_1": 0.956386,
+        "val_f1_1": 0.971519,
+        "val_f1_macro": 0.98431,
+        "best_checkpoint": false
+      },
+      {
+        "epoch": 3,
+        "train_loss": 0.017755,
+        "val_loss": 0.103447,
+        "val_accuracy": 0.995614,
+        "val_precision_1": 0.984177,
+        "val_recall_1": 0.968847,
+        "val_f1_1": 0.976452,
+        "val_f1_macro": 0.987017,
+        "best_checkpoint": true
+      }
+    ],
+    "training_summary": {
+      "best_val_f1_macro": 0.987017,
+      "best_epoch": 3,
+      "history": [
+        {
+          "epoch": 1,
+          "train_loss": 0.192053,
+          "val_loss": 0.195214,
+          "val_accuracy": 0.990058,
+          "val_precision_1": 0.967427,
+          "val_recall_1": 0.925234,
+          "val_f1_1": 0.94586,
+          "val_f1_macro": 0.970193,
+          "best_checkpoint": false
+        },
+        {
+          "epoch": 2,
+          "train_loss": 0.063658,
+          "val_loss": 0.11266,
+          "val_accuracy": 0.994737,
+          "val_precision_1": 0.987138,
+          "val_recall_1": 0.956386,
+          "val_f1_1": 0.971519,
+          "val_f1_macro": 0.98431,
+          "best_checkpoint": false
+        },
+        {
+          "epoch": 3,
+          "train_loss": 0.017755,
+          "val_loss": 0.103447,
+          "val_accuracy": 0.995614,
+          "val_precision_1": 0.984177,
+          "val_recall_1": 0.968847,
+          "val_f1_1": 0.976452,
+          "val_f1_macro": 0.987017,
+          "best_checkpoint": true
+        }
+      ]
+    },
+    "test_metrics": {
+      "loss": 0.1066,
+      "accuracy": 0.9956,
+      "precision_1": 0.9842,
+      "recall_1": 0.9689,
+      "f1_1": 0.9765,
+      "f1_macro": 0.9871
+    },
+    "confusion_matrix": {
+      "labels": [
+        "Normal (0)",
+        "Judol (1)"
+      ],
+      "matrix": [
+        [
+          3094,
+          5
+        ],
+        [
+          10,
+          312
+        ]
+      ],
+      "tn": 3094,
+      "fp": 5,
+      "fn": 10,
+      "tp": 312
+    },
+    "classification_report": [
+      {
+        "label": "Normal (0)",
+        "precision": 0.9968,
+        "recall": 0.9984,
+        "f1_score": 0.9976,
+        "support": 3099
+      },
+      {
+        "label": "Judol (1)",
+        "precision": 0.9842,
+        "recall": 0.9689,
+        "f1_score": 0.9765,
+        "support": 322
+      },
+      {
+        "label": "accuracy",
+        "precision": null,
+        "recall": null,
+        "f1_score": 0.9956,
+        "support": 3421
+      },
+      {
+        "label": "macro avg",
+        "precision": 0.9905,
+        "recall": 0.9837,
+        "f1_score": 0.9871,
+        "support": 3421
+      },
+      {
+        "label": "weighted avg",
+        "precision": 0.9956,
+        "recall": 0.9956,
+        "f1_score": 0.9956,
+        "support": 3421
+      }
+    ],
+    "threshold_tuning": {
+      "metric": "f1 kelas 1 (Judol) pada data validasi",
+      "best_threshold": 0.7,
+      "best_f1": 0.979528,
+      "rows": [
+        {
+          "threshold": 0.2,
+          "precision_1": 0.981073,
+          "recall_1": 0.968847,
+          "f1_1": 0.974922
+        },
+        {
+          "threshold": 0.25,
+          "precision_1": 0.981073,
+          "recall_1": 0.968847,
+          "f1_1": 0.974922
+        },
+        {
+          "threshold": 0.3,
+          "precision_1": 0.981073,
+          "recall_1": 0.968847,
+          "f1_1": 0.974922
+        },
+        {
+          "threshold": 0.35,
+          "precision_1": 0.981073,
+          "recall_1": 0.968847,
+          "f1_1": 0.974922
+        },
+        {
+          "threshold": 0.4,
+          "precision_1": 0.981073,
+          "recall_1": 0.968847,
+          "f1_1": 0.974922
+        },
+        {
+          "threshold": 0.45,
+          "precision_1": 0.981073,
+          "recall_1": 0.968847,
+          "f1_1": 0.974922
+        },
+        {
+          "threshold": 0.5,
+          "precision_1": 0.984177,
+          "recall_1": 0.968847,
+          "f1_1": 0.976452
+        },
+        {
+          "threshold": 0.55,
+          "precision_1": 0.987302,
+          "recall_1": 0.968847,
+          "f1_1": 0.977987
+        },
+        {
+          "threshold": 0.6,
+          "precision_1": 0.987302,
+          "recall_1": 0.968847,
+          "f1_1": 0.977987
+        },
+        {
+          "threshold": 0.65,
+          "precision_1": 0.987302,
+          "recall_1": 0.968847,
+          "f1_1": 0.977987
+        },
+        {
+          "threshold": 0.7,
+          "precision_1": 0.990446,
+          "recall_1": 0.968847,
+          "f1_1": 0.979528
+        },
+        {
+          "threshold": 0.75,
+          "precision_1": 0.990446,
+          "recall_1": 0.968847,
+          "f1_1": 0.979528
+        },
+        {
+          "threshold": 0.8,
+          "precision_1": 0.990446,
+          "recall_1": 0.968847,
+          "f1_1": 0.979528
+        }
+      ]
+    },
+    "notebook_examples": [
+      {
+        "text": "rrq the real badut njirr mainnya suram bgt",
+        "prob_judol": 0.0,
+        "prediction": 0
+      },
+      {
+        "text": "Baru aja daftar di BARDI4D spin 10k dapet 5 scater gacor parah",
+        "prob_judol": 1.0,
+        "prediction": 1
+      },
+      {
+        "text": "Info link gacor hari ini bang, modal receh langsung wd",
+        "prob_judol": 1.0,
+        "prediction": 1
+      },
+      {
+        "text": "Bang besok live jam berapa lagi?",
+        "prob_judol": 0.0,
+        "prediction": 0
+      },
+      {
+        "text": "ihuy profit nih aku ,  langsung cuan",
+        "prob_judol": 0.0,
+        "prediction": 0
+      },
+      {
+        "text": "⭐ A L E X I S 1 7 ⭐ solusi paling pas buat yang galau!",
+        "prob_judol": 1.0,
+        "prediction": 1
+      }
+    ],
+    "prediction_examples": [
+      "rrq the real badut njirr mainnya suram bgt",
+      "Baru aja daftar di BARDI4D spin 10k dapet 5 scater gacor parah",
+      "Info link gacor hari ini bang, modal receh langsung wd",
+      "Bang besok live jam berapa lagi?",
+      "ihuy profit nih aku ,  langsung cuan",
+      "⭐ A L E X I S 1 7 ⭐ solusi paling pas buat yang galau!",
+      "mau maxwin hari ini? deposit 20rb aja di situs slot gacor terpercaya",
+      "keren bang penjelasannya, makasih ya"
+    ],
+    "pipeline_steps": [
+      {
+        "id": 1,
+        "title": "Load Dataset & EDA",
+        "notebook_section": "1. Load Dataset & EDA Singkat",
+        "summary": "Memuat 45.592 baris dari dataset/dataset.csv dan memeriksa distribusi label, missing value, serta duplikat.",
+        "detail": "Dataset asli memiliki 33.899 komentar Normal dan 11.693 komentar Judol, dengan 1.213 NaN pada kolom text_preprocessed dan 11.000 teks duplikat."
+      },
+      {
+        "id": 2,
+        "title": "Normalisasi Teks Ringan",
+        "notebook_section": "2. Normalisasi Teks Ringan (BERT-friendly)",
+        "summary": "NFKD unicode → buang combining mark → lowercase → hapus URL → hapus zero-width → rapikan spasi.",
+        "detail": "Tidak memakai stemming / stopword removal / TF-IDF. Kolom yang dipakai adalah text mentah agar sinyal obfuscation (font unicode) tetap terjaga."
+      },
+      {
+        "id": 3,
+        "title": "Deduplikasi & Label Konflik",
+        "notebook_section": "3. Deduplikasi & Bersihkan Label Konflik",
+        "summary": "Membuang teks dengan label bertentangan lalu deduplikasi berdasarkan text_norm.",
+        "detail": "1 teks memiliki label konflik. Setelah dedup tersisa 34.204 baris unik (30.987 Normal, 3.217 Judol) — mencegah data leakage antar split."
+      },
+      {
+        "id": 4,
+        "title": "Split Stratified",
+        "notebook_section": "4. Split Train / Val / Test (Stratified)",
+        "summary": "80% Train, 10% Validasi, 10% Test dengan random_state=42 dan stratify label.",
+        "detail": "Train 27.363 | Val 3.420 | Test 3.421. Dicek dengan assert: tidak ada teks identik yang muncul lintas split."
+      },
+      {
+        "id": 5,
+        "title": "Class Weight",
+        "notebook_section": "5. Class Weight (Menangani Imbalance)",
+        "summary": "Bobot kelas dihitung dengan compute_class_weight(balanced).",
+        "detail": "Kelas 0 (Normal) 0.5519 dan kelas 1 (Judol) 5.3153 — minoritas judol mendapat bobot loss ±9.6x lebih besar."
+      },
+      {
+        "id": 6,
+        "title": "Tokenisasi & Dataset PyTorch",
+        "notebook_section": "6. Tokenisasi & Dataset PyTorch",
+        "summary": "Tokenizer IndoBERT (WordPiece), max_length 128, padding max_length, truncation.",
+        "detail": "Train 1.711 batch | Val 107 batch | Test 107 batch. Median komentar pendek sehingga 128 token sudah mencukupi."
+      },
+      {
+        "id": 7,
+        "title": "Load Model & Optimizer",
+        "notebook_section": "7. Load Model & Setup Optimizer",
+        "summary": "indobenchmark/indobert-base-p1 + classification head 2 label, AdamW dan linear warmup scheduler.",
+        "detail": "Total 124.442.882 parameter. Loss CrossEntropy dengan class weight, 3 epoch, lr 2e-5, weight decay 0.01, warmup 10%, grad clip 1.0."
+      },
+      {
+        "id": 8,
+        "title": "Training & Seleksi Checkpoint",
+        "notebook_section": "8. Training & Evaluasi Validasi",
+        "summary": "Fine-tuning 3 epoch di GPU; checkpoint terbaik dipilih dari val f1_macro tertinggi.",
+        "detail": "Epoch 1 val f1_macro 0.9702 → Epoch 2 0.9843 → Epoch 3 0.9870 (checkpoint terbaik). Train loss turun 0.1921 → 0.0637 → 0.0178."
+      },
+      {
+        "id": 9,
+        "title": "Evaluasi Data Test",
+        "notebook_section": "9. Evaluasi Final pada Data Test",
+        "summary": "Evaluasi final pada 3.421 data test yang belum pernah dilihat model.",
+        "detail": "Accuracy 0.9956 | Precision Judol 0.9842 | Recall Judol 0.9689 | F1 Judol 0.9765 | F1 Macro 0.9871."
+      },
+      {
+        "id": 10,
+        "title": "Threshold Tuning (Opsional)",
+        "notebook_section": "(Opsional) Threshold Tuning di Data Validasi",
+        "summary": "Mencari threshold probabilitas terbaik pada data validasi (bukan test) untuk F1 kelas Judol.",
+        "detail": "Threshold 0.70 memberi F1 kelas Judol tertinggi di validasi (0.9795) dengan precision 0.9904. Default aplikasi tetap 0.50 dan bisa diatur lewat slider."
+      },
+      {
+        "id": 11,
+        "title": "Simpan Model & Tokenizer",
+        "notebook_section": "10. Simpan Model & Tokenizer",
+        "summary": "Model dan tokenizer disimpan ke folder model/model_indobert_judol.",
+        "detail": "Berisi config.json, model.safetensors (±497 MB), tokenizer.json, dan tokenizer_config.json. Aplikasi hanya memuat model ini untuk inference — tanpa training ulang."
+      },
+      {
+        "id": 12,
+        "title": "Inference Komentar Baru",
+        "notebook_section": "11. Tes Inference Komentar Baru",
+        "summary": "Memuat model tersimpan, normalisasi teks baru, lalu prediksi probabilitas Judol.",
+        "detail": "Halaman Prediksi pada aplikasi ini menjalankan langkah inference yang sama secara live melalui backend Flask."
+      }
+    ]
+  },
+  "dataset_stats": {
+    "raw": {
+      "rows": 45592,
+      "columns": [
+        "text",
+        "label",
+        "text_preprocessed"
+      ],
+      "label_counts": {
+        "0": 33899,
+        "1": 11693
+      },
+      "missing": {
+        "text": 0,
+        "label": 0,
+        "text_preprocessed": 1213
+      },
+      "duplicate_texts": 11000,
+      "sample_rows": [
+        {
+          "text": "Tadinya kupikir kalo kalah demeg itu disebabkan oleh faktor HP yg kentang yg tidak mampu memberikan…",
+          "label": 0,
+          "text_preprocessed": "tadinya kupikir kalo kalah demeg itu disebabkan oleh faktor hp yg kentang yg tidak mampu memberikan"
+        },
+        {
+          "text": "Nob",
+          "label": 0,
+          "text_preprocessed": "nob"
+        },
+        {
+          "text": "Udin tek wkwk",
+          "label": 0,
+          "text_preprocessed": "udin tek wkwk"
+        },
+        {
+          "text": "Baru aja daftar di ✅ 𝗕𝗔𝗥𝗗𝗜𝟰𝗗 ✅. spin 10k dapet 5 scatter! Langsung ajak temen daftar..",
+          "label": 1,
+          "text_preprocessed": "baru aja daftar di bardi4d spin 10k dapet 5 scatter langsung ajak temen daftar"
+        },
+        {
+          "text": "Anda butuh uang ? ⚡ 𝐁𝐀𝐑𝐃𝐈𝟒𝐃 ⚡ solusinya",
+          "label": 1,
+          "text_preprocessed": "anda butuh uang bardi4d solusinya"
+        },
+        {
+          "text": "Kamu itu seperti angka jitu di 🔥 𝐁𝐀𝐑𝐃𝐈𝟒𝐃 🔥 tepat di hati dan gak pernah salah",
+          "label": 1,
+          "text_preprocessed": "kamu itu seperti angka jitu di bardi4d tepat di hati dan gak pernah salah"
+        },
+        {
+          "text": "Dunia ini penuh kejutan, tapi kamu adalah jackpot terbesar dari ✅ 𝗕𝗔𝗥𝗗𝗜𝟰𝗗 ✅ hatiku",
+          "label": 1,
+          "text_preprocessed": "dunia ini penuh kejutan tapi kamu adalah jackpot terbesar dari bardi4d hatiku"
+        },
+        {
+          "text": "Kalau kamu itu 🟩 𝗕𝗔𝗥𝗗𝗜𝟰𝗗 🟩, aku rela antre tiket demi menang hatimu",
+          "label": 1,
+          "text_preprocessed": "kalau kamu itu bardi4d aku rela antre tiket demi menang hatimu"
+        }
+      ]
+    },
+    "cleaning": {
+      "rows_loaded": 45571,
+      "rows_after_dropna": 45592,
+      "conflicting_texts": 1,
+      "rows_after_dedup": 34204,
+      "removed_rows": 11367,
+      "label_counts_after_dedup": {
+        "0": 30987,
+        "1": 3217
+      },
+      "proportions_after_dedup": {
+        "0": 0.9059,
+        "1": 0.0941
+      },
+      "duplicate_ratio": 0.2494
+    },
+    "split": {
+      "strategy": "Stratified 80% / 10% / 10%",
+      "random_state": 42,
+      "train": {
+        "total": 27363,
+        "normal": 24789,
+        "judol": 2574
+      },
+      "val": {
+        "total": 3420,
+        "normal": 3099,
+        "judol": 321
+      },
+      "test": {
+        "total": 3421,
+        "normal": 3099,
+        "judol": 322
+      },
+      "leakage_checked": true,
+      "leakage_found": 0
+    },
+    "eda": {
+      "char_length_histogram": [
+        {
+          "bucket": "0-20",
+          "min": 0,
+          "max": 20,
+          "count": 7155
+        },
+        {
+          "bucket": "21-50",
+          "min": 21,
+          "max": 50,
+          "count": 13319
+        },
+        {
+          "bucket": "51-100",
+          "min": 51,
+          "max": 100,
+          "count": 8819
+        },
+        {
+          "bucket": "101-200",
+          "min": 101,
+          "max": 200,
+          "count": 3513
+        },
+        {
+          "bucket": "201-500",
+          "min": 201,
+          "max": 500,
+          "count": 1215
+        },
+        {
+          "bucket": "500+",
+          "min": 501,
+          "max": 1000000000,
+          "count": 183
+        }
+      ],
+      "word_length_histogram": [
+        {
+          "bucket": "1-5",
+          "min": 1,
+          "max": 5,
+          "count": 12932
+        },
+        {
+          "bucket": "6-10",
+          "min": 6,
+          "max": 10,
+          "count": 10939
+        },
+        {
+          "bucket": "11-20",
+          "min": 11,
+          "max": 20,
+          "count": 6969
+        },
+        {
+          "bucket": "21-40",
+          "min": 21,
+          "max": 40,
+          "count": 2465
+        },
+        {
+          "bucket": "41+",
+          "min": 41,
+          "max": 1000000000,
+          "count": 899
+        }
+      ],
+      "char_length_by_class": {
+        "normal": [
+          {
+            "bucket": "0-20",
+            "min": 0,
+            "max": 20,
+            "count": 7136
+          },
+          {
+            "bucket": "21-50",
+            "min": 21,
+            "max": 50,
+            "count": 12255
+          },
+          {
+            "bucket": "51-100",
+            "min": 51,
+            "max": 100,
+            "count": 7031
+          },
+          {
+            "bucket": "101-200",
+            "min": 101,
+            "max": 200,
+            "count": 3192
+          },
+          {
+            "bucket": "201-500",
+            "min": 201,
+            "max": 500,
+            "count": 1190
+          },
+          {
+            "bucket": "500+",
+            "min": 501,
+            "max": 1000000000,
+            "count": 183
+          }
+        ],
+        "judol": [
+          {
+            "bucket": "0-20",
+            "min": 0,
+            "max": 20,
+            "count": 19
+          },
+          {
+            "bucket": "21-50",
+            "min": 21,
+            "max": 50,
+            "count": 1064
+          },
+          {
+            "bucket": "51-100",
+            "min": 51,
+            "max": 100,
+            "count": 1788
+          },
+          {
+            "bucket": "101-200",
+            "min": 101,
+            "max": 200,
+            "count": 321
+          },
+          {
+            "bucket": "201-500",
+            "min": 201,
+            "max": 500,
+            "count": 25
+          },
+          {
+            "bucket": "500+",
+            "min": 501,
+            "max": 1000000000,
+            "count": 0
+          }
+        ]
+      },
+      "avg_char_length": {
+        "all": 63.08,
+        "normal": 62.95,
+        "judol": 64.37
+      },
+      "avg_word_length": {
+        "all": 10.53,
+        "normal": 10.56,
+        "judol": 10.21
+      },
+      "median_char_length": 41,
+      "median_word_length": 7,
+      "top_tokens_normal": [
+        {
+          "token": "saya",
+          "count": 1566
+        },
+        {
+          "token": "ketua",
+          "count": 1066
+        },
+        {
+          "token": "dia",
+          "count": 874
+        },
+        {
+          "token": "rrq",
+          "count": 859
+        },
+        {
+          "token": "orang",
+          "count": 842
+        },
+        {
+          "token": "pake",
+          "count": 754
+        },
+        {
+          "token": "main",
+          "count": 730
+        },
+        {
+          "token": "semoga",
+          "count": 725
+        },
+        {
+          "token": "allah",
+          "count": 717
+        },
+        {
+          "token": "liat",
+          "count": 699
+        },
+        {
+          "token": "baru",
+          "count": 655
+        },
+        {
+          "token": "bikin",
+          "count": 608
+        }
+      ],
+      "top_tokens_judol": [
+        {
+          "token": "bikin",
+          "count": 720
+        },
+        {
+          "token": "main",
+          "count": 286
+        },
+        {
+          "token": "dora77",
+          "count": 241
+        },
+        {
+          "token": "google",
+          "count": 232
+        },
+        {
+          "token": "probet855",
+          "count": 220
+        },
+        {
+          "token": "pulauwin",
+          "count": 184
+        },
+        {
+          "token": "video",
+          "count": 171
+        },
+        {
+          "token": "pulau777",
+          "count": 166
+        },
+        {
+          "token": "konten",
+          "count": 158
+        },
+        {
+          "token": "keren",
+          "count": 156
+        },
+        {
+          "token": "ceritanya",
+          "count": 152
+        },
+        {
+          "token": "kyt4",
+          "count": 141
+        }
+      ]
+    },
+    "samples": [
+      {
+        "id": 1377,
+        "label": 0,
+        "text": "iphone boros itu jaman iphone 7 dek 😂",
+        "text_norm": "iphone boros itu jaman iphone 7 dek 😂"
+      },
+      {
+        "id": 4744,
+        "label": 0,
+        "text": "Alhamdulillah nonton ini sambil pegang iphone 17 basic hihi",
+        "text_norm": "alhamdulillah nonton ini sambil pegang iphone 17 basic hihi"
+      },
+      {
+        "id": 27539,
+        "label": 0,
+        "text": "Agaa.. Sesi menjatuhkan rumah tetangga orang😂",
+        "text_norm": "agaa.. sesi menjatuhkan rumah tetangga orang😂"
+      },
+      {
+        "id": 31492,
+        "label": 0,
+        "text": "Kocak emg",
+        "text_norm": "kocak emg"
+      },
+      {
+        "id": 1291,
+        "label": 0,
+        "text": "Tetap android pilihan buat main game kalau ios kalau udah panas beda cerita",
+        "text_norm": "tetap android pilihan buat main game kalau ios kalau udah panas beda cerita"
+      },
+      {
+        "id": 1398,
+        "label": 0,
+        "text": "Bang david coba infinix edge bang,",
+        "text_norm": "bang david coba infinix edge bang,"
+      },
+      {
+        "id": 31675,
+        "label": 0,
+        "text": "Ngeliat eko pake intro majapahit + konten bareng donkey malah flashback jaman kopit menyerang sama nimo lagi rame ramenya 😢",
+        "text_norm": "ngeliat eko pake intro majapahit + konten bareng donkey malah flashback jaman kopit menyerang sama nimo lagi rame ramenya 😢"
+      },
+      {
+        "id": 13728,
+        "label": 0,
+        "text": "The boring company",
+        "text_norm": "the boring company"
+      },
+      {
+        "id": 21616,
+        "label": 1,
+        "text": "KYT4️⃣D ⬅️ menghadirkan kenyamanan lewat kesederhanaan.",
+        "text_norm": "kyt4️⃣d ⬅️ menghadirkan kenyamanan lewat kesederhanaan."
+      },
+      {
+        "id": 26697,
+        "label": 1,
+        "text": "00:43 ❤𝐌𝐎𝐍𝐀 𝟒𝐃🔴 bikin hari lebih seru! Ceritanya relate banget, hadiahnya bikin semangat. Hiburan yang nggak biasa! 🚀",
+        "text_norm": "00:43 ❤mona 4d🔴 bikin hari lebih seru! ceritanya relate banget, hadiahnya bikin semangat. hiburan yang nggak biasa! 🚀"
+      },
+      {
+        "id": 30870,
+        "label": 1,
+        "text": "❤𝐌𝐀𝐗𝐖𝐈𝐍𝟖𝟖❤ bikin setiap highlight epik jadi lucu.",
+        "text_norm": "❤maxwin88❤ bikin setiap highlight epik jadi lucu."
+      },
+      {
+        "id": 27023,
+        "label": 1,
+        "text": "BARU AJA WD 2JUTA DI 𝟐𝟓𝐊𝐁𝐄𝐓",
+        "text_norm": "baru aja wd 2juta di 25kbet"
+      },
+      {
+        "id": 30025,
+        "label": 1,
+        "text": "Sumpah ngakak, pas banget buat hiburan di💖𝐃𝙊𝙍𝐀𝟳𝟳💖 tengah malam.",
+        "text_norm": "sumpah ngakak, pas banget buat hiburan di💖dora77💖 tengah malam."
+      },
+      {
+        "id": 29413,
+        "label": 1,
+        "text": "Jangan pernah takut menghadapi masa depan💙P R O B E T  8 5 5💙hadapi lalu perjuangkanlah masa depan itu bersama !!",
+        "text_norm": "jangan pernah takut menghadapi masa depan💙p r o b e t 8 5 5💙hadapi lalu perjuangkanlah masa depan itu bersama !!"
+      },
+      {
+        "id": 12414,
+        "label": 1,
+        "text": "Langkah pas hasil puas Seacrh Google ❄️𝗝 𝗨 𝗡 𝗜 𝗢 𝗥 𝟴 𝟴❄️",
+        "text_norm": "langkah pas hasil puas seacrh google ❄️j u n i o r 8 8❄️"
+      },
+      {
+        "id": 29730,
+        "label": 1,
+        "text": "𝐓𝐈𝐌𝐎𝟒𝐃 kasih sentuhan magis! Gak bisa berhenti nonton. 🙌",
+        "text_norm": "timo4d kasih sentuhan magis! gak bisa berhenti nonton. 🙌"
+      }
+    ],
+    "artifacts": [
+      {
+        "path": "model/model_indobert_judol/model.safetensors",
+        "exists": true,
+        "size_bytes": 497795072,
+        "modified": "2026-12-18T02:28:38.425191"
+      },
+      {
+        "path": "model/model_indobert_judol/config.json",
+        "exists": true,
+        "size_bytes": 1216,
+        "modified": "2026-12-18T02:28:37.155180"
+      },
+      {
+        "path": "model/model_indobert_judol/tokenizer.json",
+        "exists": true,
+        "size_bytes": 709292,
+        "modified": "2026-12-18T02:28:38.680193"
+      },
+      {
+        "path": "model/model_indobert_judol/tokenizer_config.json",
+        "exists": true,
+        "size_bytes": 379,
+        "modified": "2026-12-18T02:28:38.513192"
+      },
+      {
+        "path": "model/model_deteksi_judol.pkl",
+        "exists": true,
+        "size_bytes": 466836,
+        "modified": "2026-12-16T10:44:32.191040"
+      },
+      {
+        "path": "dataset/dataset.csv",
+        "exists": true,
+        "size_bytes": 6068087,
+        "modified": "2026-11-06T11:34:04.995008"
+      }
+    ]
+  },
+  "preprocess_demo": {
+    "original": "  ⭐ 𝗚𝗔𝗖𝗢𝗥 𝗠𝗔𝗫𝗪𝗜𝗡! Daftar di BÁRDI4D sekarang, depo 10K WD 500K 😱​​ https://situs-gacor.xyz/promo  ",
+    "steps": [
+      {
+        "key": "unicode",
+        "title": "Normalisasi NFKD + buang combining mark",
+        "description": "Mengubah font unicode bergaya (mis. 𝗕𝗔𝗥𝗗𝗜𝟰𝗗 → BARDI4D).",
+        "result": "  ⭐ GACOR MAXWIN! Daftar di BARDI4D sekarang, depo 10K WD 500K 😱​​ https://situs-gacor.xyz/promo  "
+      },
+      {
+        "key": "lowercase",
+        "title": "Case folding (lowercase)",
+        "description": "IndoBERT bersifat uncased.",
+        "result": "  ⭐ gacor maxwin! daftar di bardi4d sekarang, depo 10k wd 500k 😱​​ https://situs-gacor.xyz/promo  "
+      },
+      {
+        "key": "url",
+        "title": "Hapus URL",
+        "description": "Regex http(s):// dan www. dibuang.",
+        "result": "  ⭐ gacor maxwin! daftar di bardi4d sekarang, depo 10k wd 500k 😱​​    "
+      },
+      {
+        "key": "zero_width",
+        "title": "Hapus zero-width & karakter arah teks",
+        "description": "Karakter tak terlihat yang sering dipakai untuk obfuscation.",
+        "result": "  ⭐ gacor maxwin! daftar di bardi4d sekarang, depo 10k wd 500k 😱    "
+      },
+      {
+        "key": "whitespace",
+        "title": "Rapikan spasi",
+        "description": "Spasi berlebih diubah menjadi satu spasi lalu di-trim.",
+        "result": "⭐ gacor maxwin! daftar di bardi4d sekarang, depo 10k wd 500k 😱"
+      }
+    ],
+    "normalized_text": "⭐ gacor maxwin! daftar di bardi4d sekarang, depo 10k wd 500k 😱",
+    "baseline_clean_text": "gacor maxwin daftar di ba rdi4d sekarang depo 10k wd 500k",
+    "original_length": 98,
+    "normalized_length": 62,
+    "tokenization": {
+      "normalized_text": "⭐ gacor maxwin! daftar di bardi4d sekarang, depo 10k wd 500k 😱",
+      "tokens": [
+        "[UNK]",
+        "gacor",
+        "max",
+        "##win",
+        "!",
+        "daftar",
+        "di",
+        "bar",
+        "##di",
+        "##4",
+        "##d",
+        "sekarang",
+        ",",
+        "dep",
+        "##o",
+        "10",
+        "##k",
+        "w",
+        "##d",
+        "500",
+        "##k",
+        "[UNK]"
+      ],
+      "token_count": 22,
+      "truncated": false,
+      "max_length": 128
+    }
+  },
+  "predictions": [
+    {
+      "text": "rrq the real badut njirr mainnya suram bgt",
+      "normalized_text": "rrq the real badut njirr mainnya suram bgt",
+      "tokens": [
+        "rr",
+        "##q",
+        "the",
+        "real",
+        "badut",
+        "nj",
+        "##ir",
+        "##r",
+        "mainnya",
+        "suram",
+        "bgt"
+      ],
+      "token_count": 11,
+      "pred_label": 0,
+      "pred_name": "Normal",
+      "prob_judol": 0.00013,
+      "prob_normal": 0.99987,
+      "confidence": 0.99987,
+      "label_at_0_7": 0,
+      "baseline_prob_judol": 0.019775,
+      "baseline_label": 0,
+      "baseline_available": true,
+      "latency_ms": 171.02
+    },
+    {
+      "text": "Baru aja daftar di BARDI4D spin 10k dapet 5 scater gacor parah",
+      "normalized_text": "baru aja daftar di bardi4d spin 10k dapet 5 scater gacor parah",
+      "tokens": [
+        "baru",
+        "aja",
+        "daftar",
+        "di",
+        "bar",
+        "##di",
+        "##4",
+        "##d",
+        "spin",
+        "10",
+        "##k",
+        "dapet",
+        "5",
+        "sc",
+        "##ater",
+        "gacor",
+        "parah"
+      ],
+      "token_count": 17,
+      "pred_label": 1,
+      "pred_name": "Judol",
+      "prob_judol": 0.999951,
+      "prob_normal": 4.9e-05,
+      "confidence": 0.999951,
+      "label_at_0_7": 1,
+      "baseline_prob_judol": 0.874136,
+      "baseline_label": 1,
+      "baseline_available": true,
+      "latency_ms": 124.32
+    },
+    {
+      "text": "Info link gacor hari ini bang, modal receh langsung wd",
+      "normalized_text": "info link gacor hari ini bang, modal receh langsung wd",
+      "tokens": [
+        "info",
+        "link",
+        "gacor",
+        "hari",
+        "ini",
+        "bang",
+        ",",
+        "modal",
+        "rece",
+        "##h",
+        "langsung",
+        "w",
+        "##d"
+      ],
+      "token_count": 13,
+      "pred_label": 1,
+      "pred_name": "Judol",
+      "prob_judol": 0.999953,
+      "prob_normal": 4.7e-05,
+      "confidence": 0.999953,
+      "label_at_0_7": 1,
+      "baseline_prob_judol": 0.758687,
+      "baseline_label": 1,
+      "baseline_available": true,
+      "latency_ms": 238.81
+    },
+    {
+      "text": "Bang besok live jam berapa lagi?",
+      "normalized_text": "bang besok live jam berapa lagi?",
+      "tokens": [
+        "bang",
+        "besok",
+        "live",
+        "jam",
+        "berapa",
+        "lagi",
+        "?"
+      ],
+      "token_count": 7,
+      "pred_label": 0,
+      "pred_name": "Normal",
+      "prob_judol": 7.1e-05,
+      "prob_normal": 0.999929,
+      "confidence": 0.999929,
+      "label_at_0_7": 0,
+      "baseline_prob_judol": 0.011143,
+      "baseline_label": 0,
+      "baseline_available": true,
+      "latency_ms": 123.2
+    },
+    {
+      "text": "ihuy profit nih aku ,  langsung cuan",
+      "normalized_text": "ihuy profit nih aku , langsung cuan",
+      "tokens": [
+        "ih",
+        "##uy",
+        "profit",
+        "nih",
+        "aku",
+        ",",
+        "langsung",
+        "cu",
+        "##an"
+      ],
+      "token_count": 9,
+      "pred_label": 0,
+      "pred_name": "Normal",
+      "prob_judol": 0.000104,
+      "prob_normal": 0.999896,
+      "confidence": 0.999896,
+      "label_at_0_7": 0,
+      "baseline_prob_judol": 0.694591,
+      "baseline_label": 1,
+      "baseline_available": true,
+      "latency_ms": 141.15
+    },
+    {
+      "text": "⭐ A L E X I S 1 7 ⭐ solusi paling pas buat yang galau!",
+      "normalized_text": "⭐ a l e x i s 1 7 ⭐ solusi paling pas buat yang galau!",
+      "tokens": [
+        "[UNK]",
+        "a",
+        "l",
+        "e",
+        "x",
+        "i",
+        "s",
+        "1",
+        "7",
+        "[UNK]",
+        "solusi",
+        "paling",
+        "pas",
+        "buat",
+        "yang",
+        "galau",
+        "!"
+      ],
+      "token_count": 17,
+      "pred_label": 1,
+      "pred_name": "Judol",
+      "prob_judol": 0.999954,
+      "prob_normal": 4.6e-05,
+      "confidence": 0.999954,
+      "label_at_0_7": 1,
+      "baseline_prob_judol": 0.383333,
+      "baseline_label": 0,
+      "baseline_available": true,
+      "latency_ms": 179.13
+    },
+    {
+      "text": "mau maxwin hari ini? deposit 20rb aja di situs slot gacor terpercaya",
+      "normalized_text": "mau maxwin hari ini? deposit 20rb aja di situs slot gacor terpercaya",
+      "tokens": [
+        "mau",
+        "max",
+        "##win",
+        "hari",
+        "ini",
+        "?",
+        "deposit",
+        "20",
+        "##rb",
+        "aja",
+        "di",
+        "situs",
+        "slot",
+        "gacor",
+        "terpercaya"
+      ],
+      "token_count": 15,
+      "pred_label": 1,
+      "pred_name": "Judol",
+      "prob_judol": 0.999874,
+      "prob_normal": 0.000126,
+      "confidence": 0.999874,
+      "label_at_0_7": 1,
+      "baseline_prob_judol": 0.784099,
+      "baseline_label": 1,
+      "baseline_available": true,
+      "latency_ms": 149.84
+    },
+    {
+      "text": "keren bang penjelasannya, makasih ya",
+      "normalized_text": "keren bang penjelasannya, makasih ya",
+      "tokens": [
+        "keren",
+        "bang",
+        "penjelasannya",
+        ",",
+        "makasih",
+        "ya"
+      ],
+      "token_count": 6,
+      "pred_label": 0,
+      "pred_name": "Normal",
+      "prob_judol": 0.000227,
+      "prob_normal": 0.999773,
+      "confidence": 0.999773,
+      "label_at_0_7": 0,
+      "baseline_prob_judol": 0.029176,
+      "baseline_label": 0,
+      "baseline_available": true,
+      "latency_ms": 107.43
+    }
+  ],
+  "token_stats": {
+    "sample_size": 3000,
+    "sample_normal": 1500,
+    "sample_judol": 1500,
+    "includes_special_tokens": true,
+    "max_length": 128,
+    "histogram": [
+      {
+        "bucket": "1-16",
+        "min": 0,
+        "max": 16,
+        "normal": 1054,
+        "judol": 890,
+        "total": 1944
+      },
+      {
+        "bucket": "17-32",
+        "min": 17,
+        "max": 32,
+        "normal": 306,
+        "judol": 568,
+        "total": 874
+      },
+      {
+        "bucket": "33-64",
+        "min": 33,
+        "max": 64,
+        "normal": 108,
+        "judol": 42,
+        "total": 150
+      },
+      {
+        "bucket": "65-96",
+        "min": 65,
+        "max": 96,
+        "normal": 22,
+        "judol": 0,
+        "total": 22
+      },
+      {
+        "bucket": "97-128",
+        "min": 97,
+        "max": 128,
+        "normal": 6,
+        "judol": 0,
+        "total": 6
+      },
+      {
+        "bucket": ">128",
+        "min": 129,
+        "max": 1000000000,
+        "normal": 4,
+        "judol": 0,
+        "total": 4
+      }
+    ],
+    "overall": {
+      "mean": 16.18,
+      "median": 14.0,
+      "p90": 27.0,
+      "p95": 34.04999999999973,
+      "max": 248,
+      "truncated_128": 4,
+      "truncated_rate": 0.0013
+    },
+    "normal": {
+      "mean": 16.06,
+      "median": 11.0,
+      "p90": 31.0,
+      "p95": 43.0,
+      "max": 248,
+      "truncated_128": 4,
+      "truncated_rate": 0.0027
+    },
+    "judol": {
+      "mean": 16.3,
+      "median": 15.0,
+      "p90": 25.0,
+      "p95": 29.0,
+      "max": 62,
+      "truncated_128": 0,
+      "truncated_rate": 0.0
+    }
+  },
+  "baseline_eval": {
+    "model": "TF-IDF + Logistic Regression (class_weight=balanced)",
+    "vocab_size": 10000,
+    "accuracy": 0.986,
+    "precision_1": 0.9597,
+    "recall_1": 0.8882,
+    "f1_1": 0.9226,
+    "f1_macro": 0.9574,
+    "tn": 3087,
+    "fp": 12,
+    "fn": 36,
+    "tp": 286,
+    "split_match_artifacts": true,
+    "test_size": 3421,
+    "evaluated_live": true
+  }
+}
